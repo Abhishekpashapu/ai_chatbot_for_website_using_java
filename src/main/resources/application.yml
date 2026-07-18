@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: my-ai-chatbot
+
+  # MySQL Database Connection Configurations
+  datasource:
+    url: jdbc:mysql://localhost:3306/chatbot_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password:   # ⚠️ Replace with your actual MySQL password!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA / Hibernate structural mapping rules
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# Pluggable AI Client Configuration Properties
+ai:
+  provider: gemini
+  gemini:
+    api-key:  # ⚠️ Replace with your actual Gemini API key!
+    url:
